@@ -221,11 +221,11 @@ const proof: Record<string, ProofLink[]> = {
         <a href="/images/g7-whatsapp-ai-pipeline.png" target="_blank" rel="noopener" class="block">
           <img
             src="/images/skills/data/g7-load-pipeline.webp"
-            alt="Pipeline diagram: about 11k loads a day posted in WhatsApp groups are picked up by a Baileys listener on a DigitalOcean droplet and sent via a Cloudflare Queue to AI extraction on Workers AI. Cost controls drop media and vCards, skip repeats with a SHA-256 KV cache and dedupe within each batch before DeepSeek V4.1 Flash extracts loads as compact JSON. Loads are deduped on route and phone and validated, then geocoded: a KV cache of aliases and places first, an India gazetteer in Supabase next, then the Google Geocoding API, with road distance from OSRM, Google or an estimate. A spam filter applies a blocklist and checks reposts against live loads before rides and truck posts land in Supabase, which trigger partner app pushes and a Discord low-volume alert. Chatter and ads are dropped."
-            width="3000"
-            height="492"
+            alt="Pipeline diagram: about 11k loads a day posted in WhatsApp groups are picked up by a Baileys listener on a DigitalOcean droplet and sent via a Cloudflare Queue to AI extraction on Workers AI. Cost controls drop media and vCards, skip repeats with a SHA-256 KV cache and dedupe within each batch before DeepSeek V4.1 Flash extracts loads as compact JSON. Truck posts go straight to Supabase. Loads are deduped on route and phone and validated, then geocoded: a KV cache of aliases and places first, an India gazetteer in Supabase next, then the Google Geocoding API, with road distance from OSRM, Google or an estimate. A spam filter applies a blocklist and checks reposts against live loads before landing as rides in Supabase, which trigger partner app pushes and a Discord low-volume alert. Chatter and ads are dropped."
+            width="2400"
+            height="856"
             loading="lazy"
-            class="min-w-[72rem] w-full h-auto"
+            class="min-w-[44rem] w-full h-auto"
           />
         </a>
       </div>
