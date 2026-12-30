@@ -535,10 +535,39 @@ const projects: Project[] = [
 
     <!-- Projects Section -->
     <section class="space-y-6">
-      <h2 class="text-2xl font-semibold">Projects</h2>
+      <div class="flex items-center justify-between gap-4">
+        <h2 class="text-2xl font-semibold">Projects</h2>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            data-projects-scroll="-1"
+            aria-label="Previous projects"
+            aria-controls="projects-scroller" disabled
+            class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background hover:bg-secondary transition-colors disabled:opacity-40 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-projects-scroll="1"
+            aria-label="More projects"
+            aria-controls="projects-scroller"
+            class="inline-flex size-10 items-center justify-center rounded-full border border-border bg-background hover:bg-secondary transition-colors disabled:opacity-40 disabled:pointer-events-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
       <div
-        class="-mx-6 px-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-        aria-label="Projects horizontal scroll"
+        id="projects-scroller"
+        role="region"
+        tabindex="0"
+        class="-mx-6 px-6 scroll-px-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+        aria-label="Projects"
       >
         <div class="flex gap-6">
         {projects.map((project) => (
@@ -1104,6 +1133,28 @@ const projects: Project[] = [
           if (e.target === dlg) dlg.close();
         });
       });
+
+      // Arrow buttons for the projects carousel: one card per click, disabled at either end
+      const scroller = document.getElementById("projects-scroller");
+      const arrows = document.querySelectorAll("[data-projects-scroll]");
+      if (scroller) {
+        const update = () => {
+          const max = scroller.scrollWidth - scroller.clientWidth;
+          arrows.forEach((btn) => {
+            btn.disabled = btn.dataset.projectsScroll === "-1" ? scroller.scrollLeft <= 1 : scroller.scrollLeft >= max - 1;
+          });
+        };
+        arrows.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const cards = scroller.querySelectorAll("article");
+            const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : scroller.clientWidth;
+            scroller.scrollBy({ left: Number(btn.dataset.projectsScroll) * step });
+          });
+        });
+        scroller.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      }
 
       // Live local time on the "Based in" chips
       document.querySelectorAll("[data-clock]").forEach((el) => {
