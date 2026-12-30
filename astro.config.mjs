@@ -12,4 +12,8 @@ export default defineConfig({
     }),
   ],
   site: "https://dakshagrawalx.com",
+  // The tier list used to be its own page; it now lives on the home page.
+  redirects: {
+    "/tech-stack": "/#tech-stack",
+  },
 });

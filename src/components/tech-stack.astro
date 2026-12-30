@@ -1,0 +1,139 @@
+---
+// A tier-list board. Rank is carried by size as well as by row: S gets the big logos, C gets the small ones.
+
+type Tool = { name: string; logo: string; verdict: string };
+type Tier = { letter: string; label: string; color: string; tools: Tool[] };
+
+const tiers: Tier[] = [
+  {
+    letter: "S",
+    label: "I reach for these first",
+    color: "bg-[#ff9a8f]",
+    tools: [
+      { name: "Claude", logo: "claude.svg", verdict: "My go-to AI." },
+      { name: "NextJS", logo: "nextjs.svg", verdict: "Well-developed ecosystem. Go to for anything web dev." },
+      { name: "Supabase", logo: "supabase.png", verdict: "Database done right, postgres is all you need and the addons for Auth, Realtime just hit right." },
+      { name: "GitHub", logo: "github.svg", verdict: "Well done, I would die without it." },
+      { name: "Cloudflare", logo: "cloudflare.svg", verdict: "Unbeatable infra capabilities, fast, reliable and fun to work with." },
+    ],
+  },
+  {
+    letter: "A",
+    label: "Battle-tested and reliable",
+    color: "bg-[#ffc48a]",
+    tools: [
+      { name: "Grok Build (Cursor)", logo: "cursor.svg", verdict: "Still the IDE I run Claude Code within. Great AI integrated environment." },
+      { name: "Hex", logo: "hex.svg", verdict: "Strong, performant, Beautiful. Needs better ML support and multiple notebooks." },
+      { name: "Hono", logo: "hono.webp", verdict: "Simple, boring, beautiful." },
+      { name: "PyTorch", logo: "PyTorch.svg", verdict: "Not a fan of deep ML, but this gets the job done. Needs better support." },
+      { name: "FastAPI", logo: "FastAPI.svg", verdict: "Fast, builds great APIs, cannot ask for more. Hard to deploy so not S tier." },
+      { name: "Polars", logo: "polars.webp", verdict: "Fast, great syntax but painful coz of limited support with plotting." },
+    ],
+  },
+  {
+    letter: "B",
+    label: "Good when they fit",
+    color: "bg-[#ffe28a]",
+    tools: [
+      { name: "n8n", logo: "n8n.png", verdict: "Getting started quite well. With more ecosystem and some software stability, strongly moving into tier A." },
+      { name: "PySpark", logo: "spark.svg", verdict: "Fast but painful syntax, needs work." },
+      { name: "Flutter", logo: "Flutter.svg", verdict: "Love the cross platform capabilities but not a fan of the syntax." },
+      { name: "TensorFlow", logo: "tensorflow.svg", verdict: "Good, but loses to PyTorch." },
+      { name: "Android Native", logo: "Android%20Studio.svg", verdict: "Bloated, very bloated." },
+      { name: "Django", logo: "Django.svg", verdict: "Bloated, very bloated." },
+      { name: "Docker", logo: "Docker.svg", verdict: "Bloated." },
+      { name: "Pandas", logo: "Pandas.svg", verdict: "Slow and bad syntax." },
+    ],
+  },
+  {
+    letter: "C",
+    label: "Only when I have to",
+    color: "bg-[#c9d3dc]",
+    tools: [
+      { name: "PowerBI", logo: "powerbi.png", verdict: "Screams legacy, painful for no reason." },
+      { name: "MySQL", logo: "MySQL.svg", verdict: "Defined a generation, but time to die, thanks." },
+    ],
+  },
+];
+
+// S has five tools, so its first one spans both columns on tablets to keep the row full.
+const layout: Record<string, { grid: string; cell: string; logo: string; name: string; verdict: string }> = {
+  S: {
+    grid: "sm:grid-cols-2 lg:grid-cols-5",
+    cell: "gap-4 p-5 sm:first:col-span-2 lg:first:col-span-1 lg:flex-col lg:gap-5 lg:py-7",
+    logo: "size-14 lg:size-16",
+    name: "text-lg",
+    verdict: "text-xl",
+  },
+  A: {
+    grid: "sm:grid-cols-2 lg:grid-cols-3",
+    cell: "gap-4 p-5",
+    logo: "size-11",
+    name: "text-base",
+    verdict: "text-xl",
+  },
+  B: {
+    grid: "grid-cols-2 lg:grid-cols-4",
+    cell: "flex-col gap-3 p-4 sm:flex-row",
+    logo: "size-8",
+    name: "text-sm",
+    verdict: "text-lg",
+  },
+  C: {
+    grid: "grid-cols-2",
+    cell: "flex-col gap-3 p-4 sm:flex-row",
+    logo: "size-7 grayscale",
+    name: "text-sm",
+    verdict: "text-lg",
+  },
+};
+---
+
+<section id="tech-stack" class="space-y-6 scroll-mt-24">
+  <div class="space-y-2">
+    <h2 class="text-2xl font-semibold">Tech Stack</h2>
+    <p class="text-muted-foreground">Tools I've built real projects with, ranked by how happy I am to open them.</p>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-neutral-300 bg-neutral-300 shadow-sm space-y-px">
+    {tiers.map((tier) => {
+      const style = layout[tier.letter];
+      return (
+        <div class="grid gap-px lg:grid-cols-[9rem_minmax(0,1fr)]">
+          <h3 class:list={["flex items-center gap-3 px-5 py-3 text-neutral-900 lg:flex-col lg:justify-center lg:gap-1 lg:px-4 lg:text-center", tier.color]}>
+            <span class="text-4xl lg:text-6xl font-bold leading-none">{tier.letter}<span class="sr-only"> tier:</span></span>
+            <span class="text-sm font-medium leading-snug">{tier.label}</span>
+          </h3>
+          <ul class:list={["grid gap-px", style.grid]}>
+            {tier.tools.map((tool) => (
+              <li class:list={["flex min-w-0 items-start bg-white", style.cell]}>
+                <img src={`/images/tech/${tool.logo}`} alt="" loading="lazy" class:list={["shrink-0 object-contain", style.logo]} />
+                <div class="min-w-0 space-y-1">
+                  <p class:list={["font-semibold leading-snug", style.name]}>{tool.name}</p>
+                  <p class:list={["font-hand leading-tight text-neutral-700", style.verdict]}>{tool.verdict}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+<script is:inline>
+  // Arriving at /#tech-stack from another page: the images and embeds above are still changing height,
+  // so keep the section in place until things settle or the visitor scrolls.
+  (() => {
+    if (location.hash !== "#tech-stack") return;
+    const observer = new ResizeObserver(() => {
+      document.getElementById("tech-stack")?.scrollIntoView({ behavior: "instant" });
+    });
+    const stop = () => observer.disconnect();
+    observer.observe(document.body);
+    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      addEventListener(type, stop, { once: true, passive: true });
+    }
+    setTimeout(stop, 8000);
+  })();
+</script>

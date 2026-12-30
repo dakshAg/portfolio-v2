@@ -8,8 +8,8 @@ It is a static [Astro](https://astro.build) site styled with Tailwind CSS, with 
 
 | Route | Source | What it is |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, referrals, gallery preview, writing, a playlist, and contact links |
-| `/tech-stack` | `src/pages/tech-stack.astro` | Tools ranked into S, A, B and C tiers |
+| `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, referrals, gallery preview, writing, tech stack tier list, a playlist, and contact links |
+| `/tech-stack` | `astro.config.mjs` | Redirects to the tier list on the home page (`src/components/tech-stack.astro`) |
 | `/gallery` | `src/pages/gallery.astro` | Photo gallery built from the `gallery` collection |
 | `/blog` and `/blog/<slug>` | `src/pages/blog/` | Posts from the `blog` collection |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Generated sitemap |

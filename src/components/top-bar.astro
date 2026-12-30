@@ -8,7 +8,7 @@ const navItems: NavItem[] = [
   { href: "/", label: "Home", icon: "home" },
   { href: "https://dakshagrawal.substack.com/", label: "Writing", icon: "pen" },
   { href: "/gallery/", label: "Gallery", icon: "image" },
-  { href: "/tech-stack/", label: "Tech Stack", icon: "stack" },
+  { href: "/#tech-stack", label: "Tech Stack", icon: "stack" },
 ];
 
 const isExternal = (href: string) => href.startsWith("http");
@@ -72,8 +72,8 @@ const isActive = (href: string) => {
         Email me
       </a>
 
-      <!-- Mobile menu (no JS) -->
-      <details class="md:hidden relative">
+      <!-- Mobile menu -->
+      <details class="md:hidden relative" data-mobile-menu>
         <summary class="list-none cursor-pointer select-none px-3 py-2 rounded-md bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors text-sm font-medium">
           <span class="inline-flex items-center gap-2">
             <Icon name="menu" class="w-4 h-4" />
@@ -123,4 +123,9 @@ const isActive = (href: string) => {
   </div>
 </header>
 
-
+<script is:inline>
+  // Same-page links (e.g. /#tech-stack) don't reload, so close the menu by hand.
+  document.querySelector("[data-mobile-menu]")?.addEventListener("click", (e) => {
+    if (e.target.closest("a")) e.currentTarget.removeAttribute("open");
+  });
+</script>

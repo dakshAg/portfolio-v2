@@ -8,7 +8,6 @@ export const GET: APIRoute = async ({ site }) => {
 
 	const entries: Entry[] = [
 		{ path: "/", priority: 1.0 },
-		{ path: "/tech-stack/", priority: 0.7 },
 		{ path: "/gallery/", priority: 0.6 },
 		{ path: "/blog/", priority: 0.6 },
 		...posts.map((post) => ({
