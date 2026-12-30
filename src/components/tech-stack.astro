@@ -2,13 +2,14 @@
 // A tier-list board. Rank is carried by size as well as by row: S gets the big logos, C gets the small ones.
 
 type Tool = { name: string; logo: string; verdict: string };
-type Tier = { letter: string; label: string; color: string; tools: Tool[] };
+type Tier = { letter: string; label: string; color: string; tint: string; tools: Tool[] };
 
 const tiers: Tier[] = [
   {
     letter: "S",
     label: "I reach for these first",
     color: "bg-[#ff9a8f]",
+    tint: "bg-[#fff1ef]",
     tools: [
       { name: "Claude", logo: "claude.svg", verdict: "My go-to AI." },
       { name: "NextJS", logo: "nextjs.svg", verdict: "Well-developed ecosystem. Go to for anything web dev." },
@@ -21,6 +22,7 @@ const tiers: Tier[] = [
     letter: "A",
     label: "Battle-tested and reliable",
     color: "bg-[#ffc48a]",
+    tint: "bg-[#fff5ea]",
     tools: [
       { name: "Grok Build (Cursor)", logo: "cursor.svg", verdict: "Still the IDE I run Claude Code within. Great AI integrated environment." },
       { name: "Hex", logo: "hex.svg", verdict: "Strong, performant, Beautiful. Needs better ML support and multiple notebooks." },
@@ -34,6 +36,7 @@ const tiers: Tier[] = [
     letter: "B",
     label: "Good when they fit",
     color: "bg-[#ffe28a]",
+    tint: "bg-[#fffae8]",
     tools: [
       { name: "n8n", logo: "n8n.png", verdict: "Getting started quite well. With more ecosystem and some software stability, strongly moving into tier A." },
       { name: "PySpark", logo: "spark.svg", verdict: "Fast but painful syntax, needs work." },
@@ -49,6 +52,7 @@ const tiers: Tier[] = [
     letter: "C",
     label: "Only when I have to",
     color: "bg-[#c9d3dc]",
+    tint: "bg-[#f3f6f8]",
     tools: [
       { name: "PowerBI", logo: "powerbi.png", verdict: "Screams legacy, painful for no reason." },
       { name: "MySQL", logo: "MySQL.svg", verdict: "Defined a generation, but time to die, thanks." },
@@ -63,28 +67,28 @@ const layout: Record<string, { grid: string; cell: string; logo: string; name: s
     cell: "gap-4 p-5 sm:first:col-span-2 lg:first:col-span-1 lg:flex-col lg:gap-5 lg:py-7",
     logo: "size-14 lg:size-16",
     name: "text-lg",
-    verdict: "text-xl",
+    verdict: "text-sm",
   },
   A: {
     grid: "sm:grid-cols-2 lg:grid-cols-3",
     cell: "gap-4 p-5",
     logo: "size-11",
     name: "text-base",
-    verdict: "text-xl",
+    verdict: "text-sm",
   },
   B: {
     grid: "grid-cols-2 lg:grid-cols-4",
     cell: "flex-col gap-3 p-4 sm:flex-row",
     logo: "size-8",
     name: "text-sm",
-    verdict: "text-lg",
+    verdict: "text-[0.8125rem]",
   },
   C: {
     grid: "grid-cols-2",
     cell: "flex-col gap-3 p-4 sm:flex-row",
     logo: "size-7 grayscale",
     name: "text-sm",
-    verdict: "text-lg",
+    verdict: "text-[0.8125rem]",
   },
 };
 ---
@@ -106,11 +110,11 @@ const layout: Record<string, { grid: string; cell: string; logo: string; name: s
           </h3>
           <ul class:list={["grid gap-px", style.grid]}>
             {tier.tools.map((tool) => (
-              <li class:list={["flex min-w-0 items-start bg-white", style.cell]}>
+              <li class:list={["flex min-w-0 items-start", tier.tint, style.cell]}>
                 <img src={`/images/tech/${tool.logo}`} alt="" loading="lazy" class:list={["shrink-0 object-contain", style.logo]} />
                 <div class="min-w-0 space-y-1">
                   <p class:list={["font-semibold leading-snug", style.name]}>{tool.name}</p>
-                  <p class:list={["font-hand leading-tight text-neutral-700", style.verdict]}>{tool.verdict}</p>
+                  <p class:list={["leading-snug text-neutral-700", style.verdict]}>{tool.verdict}</p>
                 </div>
               </li>
             ))}
