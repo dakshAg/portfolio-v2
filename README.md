@@ -11,7 +11,7 @@ It is a static [Astro](https://astro.build) site styled with Tailwind CSS, with 
 | `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, gallery preview, writing, tech stack tier list, a playlist, and contact links |
 | `/tech-stack` | `astro.config.mjs` | Redirects to the tier list on the home page (`src/components/tech-stack.astro`) |
 | `/gallery` | `src/pages/gallery.astro` | Photo gallery built from the `gallery` collection |
-| `/blog` and `/blog/<slug>` | `src/pages/blog/` | Posts from the `blog` collection |
+| `/blog/*` | `public/_redirects` | Redirects old blog links to Substack |
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts` | Generated sitemap |
 
 ## Getting started
@@ -29,21 +29,7 @@ pnpm preview    # serves the built site locally
 
 ## Content
 
-Blog posts and gallery entries are Markdown files in `src/content/`, validated by the schemas in `src/content/config.ts`. Setting `draft: true` hides an entry.
-
-A blog post (`src/content/blog/<slug>.md`):
-
-```md
----
-title: "Post title"
-description: "One-line summary"
-pubDate: 2025-12-07
-updatedDate: 2025-12-07   # optional
-heroImage: "/images/blog/cover.png"   # optional
-tags: ["data", "careers"]   # optional
-draft: false
----
-```
+Gallery entries are Markdown files in `src/content/gallery/`, validated by the schema in `src/content/config.ts`. Setting `draft: true` hides an entry.
 
 A gallery entry (`src/content/gallery/<slug>.md`):
 
