@@ -1,4 +1,7 @@
-# The blog moved to Substack
-/blog/the-lean-architects-guide-to-shipping/* https://dakshagrawal.substack.com/p/the-lean-architects-guide-to-shipping 301
-/blog/data-science-unimelb/* https://dakshagrawal.substack.com/p/data-science-unimelb 301
+# The blog moved to Substack. Exact paths, because the /blog/* splat wins over other splat rules.
+/blog/the-lean-architects-guide-to-shipping https://dakshagrawal.substack.com/p/the-lean-architects-guide-to-shipping 301
+/blog/the-lean-architects-guide-to-shipping/ https://dakshagrawal.substack.com/p/the-lean-architects-guide-to-shipping 301
+/blog/data-science-unimelb https://dakshagrawal.substack.com/p/data-science-unimelb 301
+/blog/data-science-unimelb/ https://dakshagrawal.substack.com/p/data-science-unimelb 301
+/blog https://dakshagrawal.substack.com/ 301
 /blog/* https://dakshagrawal.substack.com/ 301
