@@ -8,7 +8,7 @@ It is a static [Astro](https://astro.build) site styled with Tailwind CSS, with 
 
 | Route | Source | What it is |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, referrals, gallery preview, writing, tech stack tier list, a playlist, and contact links |
+| `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, gallery preview, writing, tech stack tier list, a playlist, and contact links |
 | `/tech-stack` | `astro.config.mjs` | Redirects to the tier list on the home page (`src/components/tech-stack.astro`) |
 | `/gallery` | `src/pages/gallery.astro` | Photo gallery built from the `gallery` collection |
 | `/blog` and `/blog/<slug>` | `src/pages/blog/` | Posts from the `blog` collection |
@@ -57,7 +57,7 @@ draft: false
 ---
 ```
 
-Most homepage content (work experience, projects, books, referrals) is written directly in `src/pages/index.astro`. Images live under `public/images/`, and the resumes are linked from `public/`.
+Most homepage content (work experience, projects, books) is written directly in `src/pages/index.astro`. Images live under `public/images/`, and the resumes are linked from `public/`.
 
 ### Background sketches
 
