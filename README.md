@@ -2,13 +2,13 @@
 
 Source for [dakshagrawalx.com](https://dakshagrawalx.com), the personal site and portfolio of Daksh Agrawal, an AI and data engineer based in Melbourne and Udaipur.
 
-It is a static [Astro](https://astro.build) site styled with Tailwind CSS, with a few React components (shadcn/ui), deployed to Cloudflare Workers.
+It is a static [Astro](https://astro.build) site styled with Tailwind CSS, deployed to Cloudflare Workers.
 
 ## Pages
 
 | Route | Source | What it is |
 | --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home: hero, core skills, work experience, projects, education, books, gallery preview, writing, tech stack tier list, a playlist, and contact links |
+| `/` | `src/pages/index.astro` | Home: hero, about, work experience, projects, education, core skills, books, gallery preview, writing, tech stack tier list, a playlist, and contact links |
 | `/tech-stack` | `astro.config.mjs` | Redirects to the tier list on the home page (`src/components/tech-stack.astro`) |
 | `/gallery` | `src/pages/gallery.astro` | Photo gallery built from the `gallery` collection |
 | `/blog/*` | `public/_redirects` | Redirects old blog links to Substack |
