@@ -63,8 +63,6 @@ The live site is a Cloudflare Worker that serves the static `dist/` folder (`wra
 
 `.github/workflows/daily-rebuild.yml` calls a Workers Builds deploy hook once a day at 18:17 UTC so the heatmap stays current. It needs the `CLOUDFLARE_DEPLOY_HOOK_URL` repository secret. It can also be run by hand from the Actions tab.
 
-The repository also contains two GitHub Pages workflows (`astro.yml` and `deploy.yml`) that run on pushes to `main`. They are separate from the Cloudflare deployment.
-
 ### Optional environment variables
 
 | Variable | Effect |
